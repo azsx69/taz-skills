@@ -1,6 +1,6 @@
 ---
 name: merge-lww-sync
-description: Bidirectional Last-Write-Wins (LWW) sync between a naive-local-time SQL database (e.g. MSSQL DATETIME2) and a UTC-timestamptz cloud database (e.g. Supabase/PostgreSQL). Use when designing or implementing 2-way data sync across two stores with different timezone semantics — covers RowUUID merge key, CreatedAt/UpdatedAt/SyncedAt bookkeeping columns, the timezone trap (true-UTC vs wall-clock-literal), LWW tie-break at second precision, UpdatedAt trigger skip-flag, and a SyncLog audit table. Trigger on: "merge 2 ทิศ", "bidirectional sync", "two-way merge", "LWW sync", "MSSQL Supabase sync", "timezone sync", "SyncedAt", "UpdatedAt drift", "infinite update loop sync".
+description: 'Bidirectional Last-Write-Wins (LWW) sync between a naive-local-time SQL database (e.g. MSSQL DATETIME2) and a UTC-timestamptz cloud database (e.g. Supabase/PostgreSQL). Use when designing or implementing 2-way data sync across two stores with different timezone semantics — covers RowUUID merge key, CreatedAt/UpdatedAt/SyncedAt bookkeeping columns, the timezone trap (true-UTC vs wall-clock-literal), LWW tie-break at second precision, UpdatedAt trigger skip-flag, and a SyncLog audit table. Trigger on: "merge 2 ทิศ", "bidirectional sync", "two-way merge", "LWW sync", "MSSQL Supabase sync", "timezone sync", "SyncedAt", "UpdatedAt drift", "infinite update loop sync".'
 ---
 
 # Merge 2 ทิศ (LWW) — MSSQL ⇄ Supabase

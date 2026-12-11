@@ -1,6 +1,6 @@
 ---
 name: sync-fix
-description: Detect and repair divergence in a bidirectional MSSQL↔Supabase (or any naive-SQL ↔ UTC-cloud) Last-Write-Wins sync. Use when a 2-way sync produces inconsistent or duplicated data — split-brain duplicates (same business key, different row), RowUUID-vs-business-key conflicts, stale rows, orphaned child records, or duplicate logs — and when you need read-only diagnostics before any mutation. Pairs with the merge-lww-sync skill. Trigger on: "แก้ไข sync", "ตรวจ sync", "reconcile", "split-brain", "Shape A", "Shape B", "sync conflict", "duplicate coupon", "RowUUID conflict", "stale sync", "orphan redeem".
+description: 'Detect and repair divergence in a bidirectional MSSQL↔Supabase (or any naive-SQL ↔ UTC-cloud) Last-Write-Wins sync. Use when a 2-way sync produces inconsistent or duplicated data — split-brain duplicates (same business key, different row), RowUUID-vs-business-key conflicts, stale rows, orphaned child records, or duplicate logs — and when you need read-only diagnostics before any mutation. Pairs with the merge-lww-sync skill. Trigger on: "แก้ไข sync", "ตรวจ sync", "reconcile", "split-brain", "Shape A", "Shape B", "sync conflict", "duplicate coupon", "RowUUID conflict", "stale sync", "orphan redeem".'
 ---
 
 # แก้ไข Sync — ตรวจสอบและซ่อมความขัดแย้ง
