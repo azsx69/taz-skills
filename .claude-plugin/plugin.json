@@ -1,6 +1,6 @@
 {
   "name": "taz-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Dev-process, code-understanding, verification and data-sync skills: brainstorming, debugging, TDD, planning, blast radius, decision logs, benchmarking, de-slop writing, LWW sync design and repair.",
   "author": {
     "name": "azsx69"

@@ -1,6 +1,6 @@
 # taz-skills
 
-Plugin สำหรับ Claude Code รวม skill 43 ตัวกับ agent 1 ตัว ใช้กับงานเขียนโค้ด งานทำความเข้าใจโค้ดเก่า งานตรวจผลก่อนส่ง และงาน sync ระหว่าง SQL Server กับ Supabase
+Plugin สำหรับ Claude Code รวม skill 45 ตัวกับ agent 1 ตัว ใช้กับงานเขียนโค้ด งานทำความเข้าใจโค้ดเก่า งานตรวจผลก่อนส่ง และงาน sync ระหว่าง SQL Server กับ Supabase
 
 ## ติดตั้ง
 
@@ -32,7 +32,7 @@ claude plugin update taz-skills@taz-skills
 skill แบ่งเป็นสองแบบ
 
 - **Claude หยิบใช้เอง** เมื่องานตรงกับคำอธิบายของ skill มี 13 ตัว
-- **พิมพ์เรียกเอง** ด้วย `/taz-skills:<ชื่อ>` เช่น `/taz-skills:why ทำไมฟังก์ชันนี้ข้าม row ที่ไม่มี RowUUID` มี 30 ตัว
+- **พิมพ์เรียกเอง** ด้วย `/taz-skills:<ชื่อ>` เช่น `/taz-skills:why ทำไมฟังก์ชันนี้ข้าม row ที่ไม่มี RowUUID` มี 32 ตัว
 
 ### Claude หยิบใช้เอง
 
@@ -79,6 +79,8 @@ skill แบ่งเป็นสองแบบ
 | `/taz-skills:reflect` | ทบทวน session แล้วเสนอแก้ skill ที่ใช้ |
 | `/taz-skills:show-me-your-work` | เก็บบันทึกการตัดสินใจเป็นไฟล์ TSV ให้ตรวจย้อนหลัง |
 | `/taz-skills:benchmark-checklist` | ตรวจตัวเลข benchmark ก่อนเชื่อ มีส่วนของ SQL Server |
+| `/taz-skills:automate-me` | อ่านสิ่งที่เราพิมพ์ในประวัติ Claude Code ของโปรเจกต์นี้ แล้วร่าง skill `<ชื่อเรา>-mode` |
+| `/taz-skills:no-prose` | ตัดข้อความใน CLAUDE.md, rules และ skill ที่ไม่ได้ช่วยอะไร เปลี่ยนกฎที่ตรวจได้เป็น check แล้วทดสอบส่วนที่เหลือแบบปิดตา |
 
 ทำความสะอาดและเขียน
 
@@ -120,6 +122,9 @@ skill แบ่งเป็นสองแบบ
 - `correct` และ `no-comments` จะเสนอแผนแล้วรออนุมัติก่อนแก้โค้ด ถ้าต้องการให้แก้เลย ให้บอกไว้ในข้อความที่เรียก
 - `no-comments` ไม่ลบคอมเมนต์ที่เป็นข้อบังคับ เช่น "keep identical to schema.sql" จนกว่าจะมี test หรือ check มาบังคับแทน และไม่ลบ `# noqa` หรือ `# type: ignore` ก่อนแก้สิ่งที่มันปิดไว้
 - `blast-radius` และ `benchmark-checklist` ไม่รันอะไรบน production
+- `automate-me` อ่านประวัติเฉพาะของโปรเจกต์ที่เปิดอยู่ ใช้เฉพาะข้อความที่เราพิมพ์เอง ไม่คัดลอกรหัสผ่าน ชื่อลูกค้า หรือชื่อ server ลง skill และบันทึก skill ไว้ที่ `~/.claude/skills/` โดยไม่ commit
+- `no-prose` เสนอแผนแล้วรออนุมัติก่อนแก้ไฟล์ ไม่ลบกฎด้านความปลอดภัยจนกว่าจะมีโค้ดบังคับแทนจริง ขั้นทดสอบแบบปิดตาใช้ `claude -p` 9 ถึง 18 รอบ และจะบอกจำนวนก่อนรัน ข้อความใน `~/.claude/CLAUDE.md` ทดสอบด้วยวิธีนี้ไม่ได้ เพราะโหลดทุกรอบ
+- `automate-me` และ `no-prose` มีสคริปต์ Python ในโฟลเดอร์ `scripts/` ต้องมี Python 3 ในเครื่อง
 - `arena` และการ review รอบสองของ `show-me-your-work` ใช้โมเดลที่ Claude Code ของเครื่องนั้นมีให้ ไม่ต้องตั้งค่าเพิ่ม
 - `show-me-your-work` มีสคริปต์สองตัว `scripts/log.sh` สำหรับ bash และ `scripts/log.ps1` สำหรับ PowerShell
 

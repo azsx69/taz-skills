@@ -7,8 +7,8 @@ under the MIT License. Their copyright and permission notices follow.
 
 Source: https://github.com/backnotprop/pstack
 
-Adapted skills: arena, benchmark-checklist, blast-radius, bro, correct,
-create-verification-skill, how, no-comments, reflect, sharpen,
+Adapted skills: arena, automate-me, benchmark-checklist, blast-radius, bro, correct,
+create-verification-skill, how, no-comments, no-prose, reflect, sharpen,
 show-me-your-work, teach, technical-writing, typescript-best-practices,
 unslop, why, and the nine principle-* skills. The comment-sicko agent comes
 from the same project. Sections of test-driven-development come from its tdd
