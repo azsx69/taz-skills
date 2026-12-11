@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "taz-skills",
+  "description": "Dev-process, code-understanding, verification and data-sync skills for Claude Code.",
+  "owner": {
+    "name": "azsx69"
+  },
+  "plugins": [
+    {
+      "name": "taz-skills",
+      "description": "Dev-process, code-understanding, verification and data-sync skills: brainstorming, debugging, TDD, planning, blast radius, decision logs, benchmarking, de-slop writing, LWW sync design and repair.",
+      "category": "productivity",
+      "source": "./"
+    }
+  ]
+}
