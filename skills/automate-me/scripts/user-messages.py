@@ -2,7 +2,7 @@
 """Print what the user typed in the Claude Code sessions of one workspace.
 
 Usage: python user-messages.py <history folder> [--since YYYY-MM-DD]
-                               [--context N] [--max N]
+                               [--until YYYY-MM-DD] [--context N] [--max N]
 
 <history folder> is ~/.claude/projects/<slug> for one workspace. Only the
 .jsonl files directly inside it are read, so subagent transcripts are left
@@ -72,7 +72,7 @@ def clip(text, limit):
     return text if limit <= 0 or len(text) <= limit else text[:limit] + " [...]"
 
 
-def read_session(path, since):
+def read_session(path, since, until):
     rows, last_assistant = [], ""
     with open(path, encoding="utf-8", errors="replace") as handle:
         for line in handle:
@@ -92,6 +92,8 @@ def read_session(path, since):
             stamp = str(entry.get("timestamp", ""))
             if since and stamp[:10] < since:
                 continue
+            if until and stamp[:10] > until:
+                continue
             rows.append((stamp, last_assistant, text))
             last_assistant = ""
     return rows
@@ -101,6 +103,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("folder")
     parser.add_argument("--since", default="", help="skip messages before this date (YYYY-MM-DD)")
+    parser.add_argument("--until", default="", help="skip messages after this date (YYYY-MM-DD)")
     parser.add_argument("--context", type=int, default=160,
                         help="characters of the preceding assistant text to show (0 hides it)")
     parser.add_argument("--max", type=int, default=600, help="characters shown per typed message")
@@ -111,10 +114,15 @@ def main():
         sys.exit("not a folder: " + args.folder)
     sessions = []
     for path in glob.glob(os.path.join(args.folder, "*.jsonl")):
-        rows = read_session(path, args.since)
+        rows = read_session(path, args.since, args.until)
         if rows:
             sessions.append((rows[0][0], os.path.basename(path)[:8], rows))
     sessions.sort()
+    # บรรทัดแรกบอกขนาดทั้งหมด ถ้า output ถูกตัดจะรู้ได้ทันที
+    stamps = [stamp for _, _, rows in sessions for stamp, _, _ in rows]
+    span = "%s to %s" % (min(stamps)[:10], max(stamps)[:10]) if stamps else "no dates"
+    print("%d sessions, %d typed messages, %s" % (len(sessions), len(stamps), span))
+    print()
     for first, name, rows in sessions:
         print("== %s  session %s  (%d typed messages)" % (first[:10], name, len(rows)))
         for stamp, before, text in rows:
@@ -122,8 +130,6 @@ def main():
                 print("  [assistant said] " + clip(before, args.context))
             print("  [user %s] %s" % (stamp[:10], clip(text, args.max)))
         print()
-    total = sum(len(rows) for _, _, rows in sessions)
-    print("%d sessions, %d typed messages" % (len(sessions), total))
 
 
 if __name__ == "__main__":
